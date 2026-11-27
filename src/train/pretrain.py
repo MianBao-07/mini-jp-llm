@@ -24,8 +24,8 @@ class TrainConfig:
 	out_dir: str
 	max_steps: int = 12_000
 	warmup_steps: int = 400
-	micro_batch_size: int = 16
-	grad_accum_steps: int = 16
+	micro_batch_size: int = 32
+	grad_accum_steps: int = 8
 	seq_len: int = 1024
 	max_lr: float = 3e-4
 	min_lr: float = 3e-5
@@ -95,11 +95,12 @@ def save_checkpoint(
 	model_cfg: ModelConfig,
 	train_cfg: TrainConfig,
 ) -> None:
+	raw_model = getattr(model, "_orig_mod", model)
 	torch.save(
 		{
 			"step": step,
 			"tokens_seen": tokens_seen,
-			"model_state": model.state_dict(),
+			"model_state": raw.state_dict(),
 			"optimizer_state": optimizer.state_dict(),
 			"model_cfg": asdict(model_cfg),
 			"train_cfg": asdict(train_cfg),
@@ -149,6 +150,10 @@ def train(model_cfg: ModelConfig, train_cfg: TrainConfig) -> None:
 
 	metrics_path = out_dir / "metrics.jsonl"
 	best_val_loss = float("inf")
+
+	if device.type == "cuda":
+		torch.set_float32_matmul_precision("high")
+		model = torch.compile(model)
 
 	model.train()
 	for step in range(start_step + 1, train_cfg.max_steps + 1):
