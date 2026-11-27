@@ -1,0 +1,11 @@
+{
+  "kind": "sp_unigram",
+  "vocab_size": 32000,
+  "special_tokens": [
+    "<|endoftext|>",
+    "<|pad|>",
+    "<|system|>",
+    "<|user|>",
+    "<|assistant|>"
+  ]
+}

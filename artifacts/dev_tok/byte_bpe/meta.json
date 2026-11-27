@@ -1,0 +1,11 @@
+{
+  "kind": "byte_bpe",
+  "vocab_size": 32000,
+  "special_tokens": [
+    "<|endoftext|>",
+    "<|pad|>",
+    "<|system|>",
+    "<|user|>",
+    "<|assistant|>"
+  ]
+}
