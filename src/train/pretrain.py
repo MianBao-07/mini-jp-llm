@@ -100,7 +100,7 @@ def save_checkpoint(
 		{
 			"step": step,
 			"tokens_seen": tokens_seen,
-			"model_state": raw.state_dict(),
+			"model_state": raw_model.state_dict(),
 			"optimizer_state": optimizer.state_dict(),
 			"model_cfg": asdict(model_cfg),
 			"train_cfg": asdict(train_cfg),
